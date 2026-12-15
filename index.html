@@ -4,41 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#6556a8">
-<title>Word Tracker｜词汇统计器</title>
+<title>Word Tracker｜个人词汇库</title>
 <style>
 :root{--bg:#f5f3fb;--card:#fff;--ink:#28243a;--muted:#77738a;--accent:#6556a8;--accent2:#eeeafd;--line:#e9e5f2;--green:#25845c;--red:#b64b58;--shadow:0 8px 28px #32245a12}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:900px;margin:0 auto;padding:24px 16px 56px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-h1{font-size:clamp(25px,5vw,34px);margin:0;letter-spacing:-.8px} .sub{color:var(--muted);margin-top:4px;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:22px 15px 54px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+h1{font-size:clamp(25px,5vw,34px);margin:0;letter-spacing:-.8px}.sub{color:var(--muted);margin-top:4px;font-size:14px}
 .pill{background:var(--accent2);color:var(--accent);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
-.stat{padding:15px}.stat strong{display:block;font-size:27px}.stat span{font-size:12px;color:var(--muted)}
-.panel{padding:18px;margin-bottom:15px}h2{font-size:17px;margin:0 0 13px}
-.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:10px;padding:9px 13px;font-weight:650;cursor:pointer}.tab.active{background:var(--accent);border-color:var(--accent);color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+.stat,.panel,.modal-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.stat{padding:14px}.stat strong{display:block;font-size:26px}.stat span{font-size:12px;color:var(--muted)}
+.panel{padding:17px;margin-bottom:14px}h2{font-size:17px;margin:0 0 13px}
+.tabs{display:flex;gap:8px;margin-bottom:13px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:10px;padding:9px 13px;font-weight:650;cursor:pointer}.tab.active{background:var(--accent);border-color:var(--accent);color:white}
 label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}
-input,textarea,select{width:100%;padding:12px 13px;border:1px solid #ddd8e9;border-radius:11px;background:#fff;color:var(--ink);font:inherit;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6556a81c}
-textarea{min-height:70px;resize:vertical}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #ddd8e9;border-radius:11px;background:#fff;color:var(--ink);font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6556a81c}textarea{min-height:74px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:11px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
+button{border:0;border-radius:11px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
 .primary{background:var(--accent);color:#fff}.secondary{background:var(--accent2);color:var(--accent)}.ghost{background:#f3f1f7;color:#5c5870}.danger{background:#fff0f1;color:var(--red)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:9px}
-.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:170px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}th{font-size:12px;color:var(--muted);font-weight:700}
-.word{font-weight:750}.meaning{color:var(--muted);font-size:12px;margin-top:3px}.count{font-weight:800;color:var(--accent);white-space:nowrap}
-.rank{color:var(--muted);width:32px}.smallbtn{padding:6px 9px;font-size:12px;border-radius:8px;margin:2px}
-.empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:14px}
-.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29243b;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:9px}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:11px}.toolbar input{flex:1;min-width:160px}.toolbar h2{margin:0}
+.lang-switch{display:flex;gap:8px;margin-bottom:15px}.lang-switch button{flex:1;padding:12px}.lang-switch .active{background:var(--accent);color:#fff}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}th{font-size:12px;color:var(--muted);font-weight:700}
+.word{font-weight:750;color:var(--accent);cursor:pointer;text-decoration:underline;text-decoration-color:#c9c0e8;text-underline-offset:3px}.meaning{color:var(--muted);font-size:12px;margin-top:3px;max-width:360px;overflow-wrap:anywhere}.count{font-weight:800;color:var(--accent);white-space:nowrap}.rank{color:var(--muted);width:32px}.smallbtn{padding:6px 9px;font-size:12px;border-radius:8px;margin:2px}
+.empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:14px}.hidden{display:none!important}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29243b;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
-@media(max-width:560px){main{padding:18px 12px 40px}.panel{padding:14px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:23px}.row{grid-template-columns:1fr}th:nth-child(3),td:nth-child(3){display:none}.hide-mobile{display:none}}
+.modal{position:fixed;inset:0;background:#17132688;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}.modal-head h2{font-size:21px;margin:0}.detail-label{font-size:12px;color:var(--muted);font-weight:700;margin:15px 0 4px}.detail-value{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.translate-card{width:min(760px,100%)}.translate-frame{width:100%;height:310px;border:1px solid var(--line);border-radius:12px;background:#fff}.translate-paste{min-height:78px}.translate-note{font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0}
+@media(max-width:560px){main{padding:17px 11px 38px}.panel{padding:13px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:22px}.row{grid-template-columns:1fr}th:nth-child(3),td:nth-child(3){display:none}.hide-mobile{display:none}.smallbtn{padding:6px 7px}}
 </style>
 </head>
 <body>
 <main>
-<header><div><h1>Word Tracker</h1><div class="sub">把遇到的英文词，变成自己的词汇数据库。</div></div><span class="pill">个人词汇库</span></header>
+<header><div><h1>Word Tracker</h1><div class="sub">把遇到的生词，慢慢变成自己的词汇数据库。</div></div><span class="pill">个人词汇库 · Beta 1.2</span></header>
+
+<div class="lang-switch">
+ <button type="button" id="enBtn" class="active">English 英语词库</button>
+ <button type="button" id="msBtn" class="secondary">Bahasa Melayu 马来语词库</button>
+</div>
+
 <section class="stats">
  <div class="stat"><strong id="totalWords">0</strong><span>收录词汇</span></div>
  <div class="stat"><strong id="totalHits">0</strong><span>累计记录次数</span></div>
@@ -52,83 +61,197 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
   <button class="tab" id="detailTab" type="button">✎ 详细记录</button>
  </div>
  <form id="wordForm">
-  <label for="wordInput">英文单词 / 词组</label>
+  <label id="wordLabel" for="wordInput">英文单词 / 词组</label>
   <input id="wordInput" placeholder="例如 bittersweet" autocomplete="off" required>
+  <div class="actions"><button class="secondary smallbtn" type="button" id="lookupNew">🌐 Google 翻译参考</button></div>
   <div id="detailFields" class="hidden">
    <div class="row">
-    <div><label for="meaningInput">中文意思</label><input id="meaningInput" placeholder="例如：苦乐参半"></div>
-    <div><label for="categoryInput">分类</label><select id="categoryInput"><option value="">未分类</option><option>剧情</option><option>歌曲</option><option>日常交流</option><option>其他</option></select></div>
+    <div><label for="meaningInput">中文释义</label><input id="meaningInput" placeholder="例如：苦乐参半"></div>
+    <div><label for="categoryInput">分类</label><select id="categoryInput"><option value="">未分类</option><option>剧情</option><option>歌曲</option><option>日常交流</option><option>学校</option><option>其他</option></select></div>
    </div>
-   <label for="sourceInput">来源 / 例句（选填）</label>
-   <textarea id="sourceInput" placeholder="例如：某张卡面剧情、歌曲歌词标题、看到它的句子……"></textarea>
+   <label for="sourceInput">来源</label><input id="sourceInput" placeholder="例如：游戏剧情、课本、阅读文章……">
+   <label for="exampleInput">例句 / 备注</label><textarea id="exampleInput" placeholder="记录这个词出现时的句子或补充说明……"></textarea>
   </div>
   <div class="actions"><button class="primary" type="submit">＋ 记录这次出现</button><button class="ghost" type="button" id="clearForm">清空</button></div>
-  <div class="note">重复输入同一个词会自动 +1，不会建立重复条目。大小写不影响识别；例如 Bittersweet 和 bittersweet 会合并。</div>
+  <div class="note">同一词汇会自动累计次数，不会重复建立条目。英语与马来语词库完全独立。</div>
  </form>
 </section>
 
 <section class="panel">
- <div class="toolbar"><h2 style="margin:0">词汇排行榜</h2><select id="sortMode" style="width:auto"><option value="count">按出现次数</option><option value="recent">按最近记录</option><option value="az">按字母顺序</option></select></div>
- <div class="toolbar"><input id="searchInput" placeholder="搜索单词、中文意思或来源…"><select id="categoryFilter" style="width:auto"><option value="">所有分类</option><option>剧情</option><option>歌曲</option><option>日常交流</option><option>其他</option><option value="未分类">未分类</option></select></div>
- <div style="overflow-x:auto">
-  <table><thead><tr><th>#</th><th>单词 / 词义</th><th>分类</th><th>次数</th><th>操作</th></tr></thead><tbody id="wordRows"></tbody></table>
-  <div id="emptyState" class="empty">还没有记录。遇到第一个生词，就从这里开始吧！</div>
- </div>
+ <div class="toolbar"><h2>词汇排行榜</h2><select id="sortMode" style="width:auto"><option value="count">按出现次数</option><option value="recent">按最近记录</option><option value="az">按字母顺序</option></select></div>
+ <div class="toolbar"><input id="searchInput" placeholder="搜索词汇、中文释义、来源或例句……"><select id="categoryFilter" style="width:auto"><option value="">所有分类</option><option>剧情</option><option>歌曲</option><option>日常交流</option><option>学校</option><option value="未分类">未分类</option><option>其他</option></select></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>词汇 / 中文释义</th><th>分类</th><th>次数</th><th>操作</th></tr></thead><tbody id="wordRows"></tbody></table>
+ <div id="emptyState" class="empty">还没有记录。遇到第一个生词，就从这里开始吧！</div></div>
 </section>
 
 <section class="panel">
  <h2>数据备份与管理</h2>
- <div class="actions">
-  <button class="secondary" id="exportBtn" type="button">↓ 导出备份</button>
-  <button class="secondary" id="importBtn" type="button">↑ 导入备份</button>
-  <button class="danger" id="clearAllBtn" type="button">清空全部数据</button>
-  <input id="fileInput" type="file" accept="application/json,.json" class="hidden">
- </div>
- <div class="note">数据默认保存在当前浏览器的本机储存空间。建议定期导出 JSON 备份；清除浏览器资料、更换设备或浏览器可能导致数据无法自动同步。</div>
+ <div class="actions"><button class="secondary" id="exportBtn" type="button">↓ 导出全部词库</button><button class="secondary" id="importBtn" type="button">↑ 导入备份</button><button class="danger" id="clearAllBtn" type="button">清空当前词库</button><input id="fileInput" type="file" accept="application/json,.json" class="hidden"></div>
+ <div class="note">数据保存在当前浏览器。导出备份会同时包含英语与马来语词库；请勿把备份 JSON 上传到公开的 GitHub 仓库。换设备或浏览器不会自动同步。</div>
 </section>
-<footer>Made for your vocabulary journey ✦ 记录次数代表你遇到这个词的次数，不代表它在英语世界的真实频率。</footer>
+<footer>Made for your vocabulary journey ✦ 记录次数代表你遇到这个词的次数，不代表它在语言中的真实频率。</footer>
 </main>
+
+<div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
+ <div class="modal-card"><div class="modal-head"><div><div class="detail-label">词汇详情</div><h2 id="detailWord"></h2></div><button class="ghost" type="button" id="closeDetail">✕</button></div>
+ <div class="detail-label">中文释义</div><div class="detail-value" id="detailMeaning">尚未填写</div>
+ <div class="detail-label">分类</div><div class="detail-value" id="detailCategory">未分类</div>
+ <div class="detail-label">来源</div><div class="detail-value" id="detailSource">尚未填写</div>
+ <div class="detail-label">例句 / 备注</div><div class="detail-value" id="detailExample">尚未填写</div>
+ <div class="detail-label">记录统计</div><div class="detail-value" id="detailStats"></div>
+ <div class="actions"><button class="secondary" type="button" id="lookupDetail">🌐 Google 翻译参考</button><button class="primary" type="button" id="detailEdit">编辑词条</button><button class="secondary" type="button" id="detailPlus">记录 +1</button></div>
+ </div>
+</div>
+
+<div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
+ <div class="modal-card"><div class="modal-head"><h2>编辑词条</h2><button class="ghost" type="button" id="closeEdit">✕</button></div>
+ <form id="editForm"><label for="editWord">词汇</label><input id="editWord" required><div class="actions"><button class="secondary smallbtn" type="button" id="lookupEdit">🌐 Google 翻译参考</button></div>
+ <label for="editMeaning">中文释义</label><input id="editMeaning">
+ <label for="editCategory">分类</label><select id="editCategory"><option value="">未分类</option><option>剧情</option><option>歌曲</option><option>日常交流</option><option>学校</option><option>其他</option></select>
+ <label for="editSource">来源</label><input id="editSource">
+ <label for="editExample">例句 / 备注</label><textarea id="editExample"></textarea>
+ <div class="actions"><button class="primary" type="submit">保存修改</button><button class="ghost" type="button" id="cancelEdit">取消</button></div></form>
+ </div>
+</div>
+<div id="translateModal" class="modal hidden" role="dialog" aria-modal="true">
+ <div class="modal-card translate-card">
+  <div class="modal-head"><div><div class="detail-label" style="margin-top:0">Google Translate · 参考结果</div><h2 id="translateTitle">查询释义</h2></div><button class="ghost" type="button" id="closeTranslate">✕</button></div>
+  <iframe id="translateFrame" class="translate-frame" title="Google Translate 查询结果" referrerpolicy="no-referrer"></iframe>
+  <div class="translate-note">如果上方无法显示（Google 可能限制网页内嵌），可点「在浏览器打开 Google 翻译」。翻译结果不会自动读取或保存。</div>
+  <div class="actions"><button class="secondary" type="button" id="retryTranslate">↻ 重新查询</button><button class="ghost" type="button" id="openTranslateExternal">在浏览器打开 Google 翻译 ↗</button></div>
+  <label for="translatePaste">把你认可的翻译结果粘贴到这里</label>
+  <textarea id="translatePaste" class="translate-paste" placeholder="手动复制 Google 翻译结果，再粘贴到这里……"></textarea>
+  <div class="actions"><button class="primary" type="button" id="adoptTranslation">采用此释义</button></div>
+  <div class="note">「采用此释义」只会把你粘贴的文字放进释义栏；你仍可修改，之后再保存词条。</div>
+ </div>
+</div>
 <div class="toast" id="toast"></div>
+
 <script>
-const STORAGE_KEY='wordTrackerData_v1';
-let words=loadData(), mode='quick';
+const OLD_KEY='wordTrackerData_v1';
+const KEYS={en:'wordTrackerData_en_v2',ms:'wordTrackerData_ms_v2'};
+let language='en',mode='quick',words=[],selectedId=null,translateTarget='meaningInput',translateWord='';
 const $=id=>document.getElementById(id);
-function loadData(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(d)?d:[]}catch{return []}}
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(words));render()}
-function keyOf(s){return s.trim().toLocaleLowerCase().replace(/\s+/g,' ')}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+const keyOf=s=>String(s||'').trim().toLocaleLowerCase().replace(/\s+/g,' ');
+const now=()=>new Date().toISOString();
 function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function normalize(list){return (Array.isArray(list)?list:[]).filter(x=>x&&x.word).map(x=>({...x,id:String(x.id||Date.now()+Math.random()),word:String(x.word),key:keyOf(x.word),count:Math.max(1,Number(x.count)||1),meaning:x.meaning||'',category:x.category||'',source:x.source||'',example:x.example||x.notes||'',createdAt:x.createdAt||now(),lastSeen:x.lastSeen||x.createdAt||now()}))}
+function loadBucket(lang){
+ try{const raw=localStorage.getItem(KEYS[lang]);if(raw!==null)return normalize(JSON.parse(raw))}
+ catch(e){console.warn('词库读取失败',e)}
+ if(lang==='en'){
+  try{const old=JSON.parse(localStorage.getItem(OLD_KEY)||'[]');if(Array.isArray(old)){const migrated=normalize(old);localStorage.setItem(KEYS.en,JSON.stringify(migrated));return migrated}}catch(e){console.warn('旧版词库迁移失败',e)}
+ }
+ return []
+}
+function save(){localStorage.setItem(KEYS[language],JSON.stringify(words));render()}
+function switchLanguage(lang){
+ language=lang;words=loadBucket(lang);
+ $('enBtn').classList.toggle('active',lang==='en');$('msBtn').classList.toggle('active',lang==='ms');
+ $('enBtn').classList.toggle('secondary',lang!=='en');$('msBtn').classList.toggle('secondary',lang!=='ms');
+ $('wordLabel').textContent=lang==='en'?'英文单词 / 词组':'马来文单词 / 词组';
+ $('wordInput').placeholder=lang==='en'?'例如 bittersweet':'例如 prihatin';
+ $('searchInput').value='';$('categoryFilter').value='';render();$('wordInput').focus();
+}
 function setMode(m){mode=m;$('quickTab').classList.toggle('active',m==='quick');$('detailTab').classList.toggle('active',m==='detail');$('detailFields').classList.toggle('hidden',m!=='detail')}
+$('enBtn').onclick=()=>switchLanguage('en');$('msBtn').onclick=()=>switchLanguage('ms');
 $('quickTab').onclick=()=>setMode('quick');$('detailTab').onclick=()=>setMode('detail');
 $('wordForm').addEventListener('submit',e=>{
  e.preventDefault();const raw=$('wordInput').value.trim();if(!raw)return;
- const key=keyOf(raw);let item=words.find(w=>w.key===key);const now=new Date().toISOString();
- if(item){item.count++;item.lastSeen=now;if(mode==='detail'){if($('meaningInput').value.trim())item.meaning=$('meaningInput').value.trim();if($('categoryInput').value)item.category=$('categoryInput').value;if($('sourceInput').value.trim())item.source=$('sourceInput').value.trim()}toast(`已更新 ${item.word}：${item.count} 次`)}
- else{item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),key,word:raw,count:1,meaning:mode==='detail'?$('meaningInput').value.trim():'',category:mode==='detail'?$('categoryInput').value:'',source:mode==='detail'?$('sourceInput').value.trim():'',createdAt:now,lastSeen:now};words.push(item);toast(`已收录 ${raw}`)}
+ const key=keyOf(raw),item=words.find(w=>w.key===key),stamp=now();
+ if(item){item.count++;item.lastSeen=stamp;if(mode==='detail'){item.meaning=$('meaningInput').value.trim()||item.meaning;item.category=$('categoryInput').value||item.category;item.source=$('sourceInput').value.trim()||item.source;item.example=$('exampleInput').value.trim()||item.example}toast(`已更新「${item.word}」：${item.count} 次`)}
+ else{words.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),key,word:raw,count:1,meaning:mode==='detail'?$('meaningInput').value.trim():'',category:mode==='detail'?$('categoryInput').value:'',source:mode==='detail'?$('sourceInput').value.trim():'',example:mode==='detail'?$('exampleInput').value.trim():'',createdAt:stamp,lastSeen:stamp});toast(`已收录「${raw}」`)}
  save();$('wordForm').reset();$('wordInput').focus();
 });
 $('clearForm').onclick=()=>$('wordForm').reset();
 function render(){
- $('totalWords').textContent=words.length;
- $('totalHits').textContent=words.reduce((s,w)=>s+(Number(w.count)||0),0);
- $('highWords').textContent=words.filter(w=>w.count>=5).length;
+ $('totalWords').textContent=words.length;$('totalHits').textContent=words.reduce((s,w)=>s+(Number(w.count)||0),0);$('highWords').textContent=words.filter(w=>w.count>=5).length;
  const q=$('searchInput').value.trim().toLocaleLowerCase(),cat=$('categoryFilter').value,sort=$('sortMode').value;
- let list=words.filter(w=>(!q||[w.word,w.meaning,w.source,w.category].join(' ').toLocaleLowerCase().includes(q))&&(!cat||(cat==='未分类'?!w.category:w.category===cat)));
+ let list=words.filter(w=>(!q||[w.word,w.meaning,w.source,w.example,w.category].join(' ').toLocaleLowerCase().includes(q))&&(!cat||(cat==='未分类'?!w.category:w.category===cat)));
  list.sort((a,b)=>sort==='az'?a.word.localeCompare(b.word):sort==='recent'?new Date(b.lastSeen)-new Date(a.lastSeen):b.count-a.count||a.word.localeCompare(b.word));
- $('wordRows').innerHTML=list.map((w,i)=>`<tr><td class="rank">${i+1}</td><td><div class="word">${escapeHTML(w.word)}</div>${w.meaning?`<div class="meaning">${escapeHTML(w.meaning)}</div>`:''}${w.source?`<div class="meaning">↳ ${escapeHTML(w.source)}</div>`:''}</td><td>${escapeHTML(w.category||'—')}</td><td class="count">${w.count} 次</td><td><button class="smallbtn secondary" data-act="plus" data-id="${escapeHTML(w.id)}">+1</button><button class="smallbtn ghost" data-act="edit" data-id="${escapeHTML(w.id)}">编辑</button><button class="smallbtn danger" data-act="del" data-id="${escapeHTML(w.id)}">删除</button></td></tr>`).join('');
+ $('wordRows').innerHTML=list.map((w,i)=>`<tr><td class="rank">${i+1}</td><td><div class="word" data-act="detail" data-id="${escapeHTML(w.id)}">${escapeHTML(w.word)}</div>${w.meaning?`<div class="meaning">${escapeHTML(w.meaning)}</div>`:''}</td><td>${escapeHTML(w.category||'—')}</td><td class="count">${w.count} 次</td><td><button class="smallbtn secondary" data-act="plus" data-id="${escapeHTML(w.id)}">+1</button><button class="smallbtn ghost" data-act="edit" data-id="${escapeHTML(w.id)}">编辑</button><button class="smallbtn danger" data-act="del" data-id="${escapeHTML(w.id)}">删除</button></td></tr>`).join('');
  $('emptyState').classList.toggle('hidden',list.length>0);
 }
-$('wordRows').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const w=words.find(x=>x.id===b.dataset.id);if(!w)return;
- if(b.dataset.act==='plus'){w.count++;w.lastSeen=new Date().toISOString();save();toast(`${w.word} +1`)}
- if(b.dataset.act==='del'&&confirm(`确定删除「${w.word}」吗？`)){words=words.filter(x=>x.id!==w.id);save();toast('已删除')}
- if(b.dataset.act==='edit'){const meaning=prompt('中文意思：',w.meaning||'');if(meaning===null)return;const category=prompt('分类（剧情 / 歌曲 / 日常交流 / 其他，可留空）：',w.category||'');if(category===null)return;const source=prompt('来源 / 例句：',w.source||'');if(source===null)return;w.meaning=meaning.trim();w.category=category.trim();w.source=source.trim();save();toast('资料已更新')}
+function findWord(id){return words.find(w=>w.id===id)}
+function showDetail(w){
+ if(!w)return;selectedId=w.id;$('detailWord').textContent=w.word;$('detailMeaning').textContent=w.meaning||'尚未填写';$('detailCategory').textContent=w.category||'未分类';$('detailSource').textContent=w.source||'尚未填写';$('detailExample').textContent=w.example||'尚未填写';$('detailStats').textContent=`出现 ${w.count} 次 · 最近记录：${w.lastSeen?new Date(w.lastSeen).toLocaleString():'未知'}`;
+ $('detailModal').classList.remove('hidden');
+}
+function showEdit(w){
+ if(!w)return;selectedId=w.id;$('editWord').value=w.word;$('editMeaning').value=w.meaning||'';$('editCategory').value=w.category||'';$('editSource').value=w.source||'';$('editExample').value=w.example||'';
+ $('editModal').classList.remove('hidden');
+}
+function closeDetail(){$('detailModal').classList.add('hidden')}
+function closeEdit(){$('editModal').classList.add('hidden')}
+function googleTranslateUrl(word){const source=language==='en'?'en':'ms';return `https://translate.google.com/?sl=${source}&tl=zh-CN&text=${encodeURIComponent(word)}&op=translate`}
+function openTranslator(word,target){
+ const clean=String(word||'').trim();if(!clean){toast('请先输入要查询的词汇');return}
+ if(target==='meaningInput'&&mode==='quick')setMode('detail');
+ translateWord=clean;translateTarget=target;$('translateTitle').textContent=clean;$('translatePaste').value='';
+ $('translateFrame').src=googleTranslateUrl(clean);$('translateModal').classList.remove('hidden');
+}
+function closeTranslator(){$('translateModal').classList.add('hidden');$('translateFrame').src='about:blank'}
+function refreshTranslator(){if(translateWord)$('translateFrame').src=googleTranslateUrl(translateWord)}
+function adoptTranslation(){
+ const value=$('translatePaste').value.trim();if(!value){toast('请先把翻译结果粘贴到文本框');return}
+ if(translateTarget==='meaningInput'){$('meaningInput').value=value;closeTranslator();toast('已放入释义栏，请检查后记录')}
+ else if(translateTarget==='editMeaning'){$('editMeaning').value=value;closeTranslator();toast('已放入释义栏，请检查后保存')}
+ else if(translateTarget==='existing'){
+  const w=findWord(selectedId);if(!w){toast('找不到当前词条');return}w.meaning=value;save();closeTranslator();showDetail(w);toast('释义已更新')
+ }
+}
+$('lookupNew').onclick=()=>openTranslator($('wordInput').value,'meaningInput');
+$('lookupEdit').onclick=()=>openTranslator($('editWord').value,'editMeaning');
+$('lookupDetail').onclick=()=>{const w=findWord(selectedId);if(w)openTranslator(w.word,'existing')};
+$('closeTranslate').onclick=closeTranslator;$('retryTranslate').onclick=refreshTranslator;
+$('openTranslateExternal').onclick=()=>{if(translateWord)window.open(googleTranslateUrl(translateWord),'_blank','noopener')};
+$('adoptTranslation').onclick=adoptTranslation;
+$('translateModal').addEventListener('click',e=>{if(e.target===$('translateModal'))closeTranslator()});
+$('wordRows').addEventListener('click',e=>{
+ const target=e.target.closest('[data-act]');if(!target)return;const w=findWord(target.dataset.id);if(!w)return;
+ const act=target.dataset.act;
+ if(act==='detail')showDetail(w);
+ if(act==='plus'){w.count++;w.lastSeen=now();save();toast(`「${w.word}」+1`)}
+ if(act==='del'&&confirm(`确定删除「${w.word}」吗？`)){words=words.filter(x=>x.id!==w.id);save();toast('已删除')}
+ if(act==='edit')showEdit(w);
+});
+$('detailEdit').onclick=()=>{const w=findWord(selectedId);closeDetail();showEdit(w)};
+$('detailPlus').onclick=()=>{const w=findWord(selectedId);if(w){w.count++;w.lastSeen=now();save();showDetail(w);toast('已记录 +1')}};
+$('closeDetail').onclick=closeDetail;$('closeEdit').onclick=closeEdit;$('cancelEdit').onclick=closeEdit;
+$('detailModal').addEventListener('click',e=>{if(e.target===$('detailModal'))closeDetail()});
+$('editModal').addEventListener('click',e=>{if(e.target===$('editModal'))closeEdit()});
+$('editForm').addEventListener('submit',e=>{
+ e.preventDefault();const w=findWord(selectedId);if(!w)return;const newWord=$('editWord').value.trim();if(!newWord)return;
+ const newKey=keyOf(newWord),duplicate=words.find(x=>x.id!==w.id&&x.key===newKey);if(duplicate){alert('这个词汇已经存在，请直接编辑原有词条。');return}
+ w.word=newWord;w.key=newKey;w.meaning=$('editMeaning').value.trim();w.category=$('editCategory').value;w.source=$('editSource').value.trim();w.example=$('editExample').value.trim();save();closeEdit();toast('词条已保存');
 });
 $('searchInput').oninput=render;$('categoryFilter').onchange=render;$('sortMode').onchange=render;
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Word Tracker',version:1,exportedAt:new Date().toISOString(),words},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='word-tracker-backup.json';a.click();URL.revokeObjectURL(a.href);toast('备份已导出')};
+$('exportBtn').onclick=()=>{
+ const payload={app:'Word Tracker',version:2,exportedAt:now(),english:loadBucket('en'),malay:loadBucket('ms')};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='word-tracker-backup-v2.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('英语与马来语词库已导出');
+};
 $('importBtn').onclick=()=>$('fileInput').click();
-$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const incoming=Array.isArray(d)?d:d.words;if(!Array.isArray(incoming))throw Error();if(!confirm(`导入 ${incoming.length} 个词汇？相同单词会合并并累加次数。`))return;for(const x of incoming){if(!x.word)continue;const k=keyOf(x.word),old=words.find(w=>w.key===k);if(old){old.count+=Number(x.count)||1;old.meaning=old.meaning||x.meaning||'';old.category=old.category||x.category||'';old.source=old.source||x.source||''}else words.push({...x,id:String(x.id||Date.now()+Math.random()),key:k,count:Math.max(1,Number(x.count)||1)})}save();toast('导入成功')}catch{alert('文件格式不正确，无法导入。')}e.target.value=''};
-$('clearAllBtn').onclick=()=>{if(confirm('确定清空全部词汇吗？建议先导出备份。此操作无法撤销。')){words=[];save();toast('已清空') }};
-render();
+$('fileInput').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const d=JSON.parse(await f.text());
+  if(Array.isArray(d)||Array.isArray(d.words)){
+   const incoming=normalize(Array.isArray(d)?d:d.words);if(!confirm(`旧版备份：将 ${incoming.length} 个词汇导入英语词库，并与现有同名词汇合并。继续吗？`))return;
+   words=mergeWords(loadBucket('en'),incoming);localStorage.setItem(KEYS.en,JSON.stringify(words));if(language==='en')render();toast('旧版英语备份导入成功');
+  }else if(d&&d.app==='Word Tracker'&&(Array.isArray(d.english)||Array.isArray(d.malay))){
+   if(!confirm('导入备份将合并英语与马来语词库。相同词汇会累加次数，是否继续？'))return;
+   const en=mergeWords(loadBucket('en'),normalize(d.english)),ms=mergeWords(loadBucket('ms'),normalize(d.malay));localStorage.setItem(KEYS.en,JSON.stringify(en));localStorage.setItem(KEYS.ms,JSON.stringify(ms));words=loadBucket(language);render();toast('双语词库导入成功');
+  }else throw Error('format');
+ }catch(err){alert('文件格式不正确，无法导入。')}finally{e.target.value=''}
+};
+function mergeWords(existing,incoming){
+ const out=normalize(existing);
+ for(const x of incoming){const old=out.find(w=>w.key===keyOf(x.word));if(old){old.count+=x.count;old.meaning=old.meaning||x.meaning;old.category=old.category||x.category;old.source=old.source||x.source;old.example=old.example||x.example;old.lastSeen=new Date(old.lastSeen)>new Date(x.lastSeen)?old.lastSeen:x.lastSeen}else out.push({...x,id:String(x.id||Date.now()+Math.random())})}
+ return out;
+}
+$('clearAllBtn').onclick=()=>{if(confirm(`确定清空${language==='en'?'英语':'马来语'}词库吗？建议先导出备份。此操作无法撤销。`)){words=[];save();toast('当前词库已清空')}};
+switchLanguage('en');
 </script>
 </body>
 </html>
