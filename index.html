@@ -35,13 +35,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
 .modal{position:fixed;inset:0;background:#17132688;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
 .modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px}
 .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}.modal-head h2{font-size:21px;margin:0}.detail-label{font-size:12px;color:var(--muted);font-weight:700;margin:15px 0 4px}.detail-value{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
-.translate-card{width:min(760px,100%)}.translate-frame{width:100%;height:310px;border:1px solid var(--line);border-radius:12px;background:#fff}.translate-paste{min-height:78px}.translate-note{font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0}
+.translate-card{width:min(760px,100%)}.translate-paste{min-height:78px}.translate-note{font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0}.translation-output{border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--soft)}.translate-status{font-size:12px;color:var(--muted);margin:4px 0 8px}.translate-result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;min-height:48px;font-size:15px}.translate-status.error{color:#b45309}
 @media(max-width:560px){main{padding:17px 11px 38px}.panel{padding:13px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:22px}.row{grid-template-columns:1fr}th:nth-child(3),td:nth-child(3){display:none}.hide-mobile{display:none}.smallbtn{padding:6px 7px}}
 </style>
 </head>
 <body>
 <main>
-<header><div><h1>Word Tracker</h1><div class="sub">把遇到的生词，慢慢变成自己的词汇数据库。</div></div><span class="pill">个人词汇库 · Beta 1.2</span></header>
+<header><div><h1>Word Tracker</h1><div class="sub">把遇到的生词，慢慢变成自己的词汇数据库。</div></div><span class="pill">个人词汇库 · Beta 1.3</span></header>
 
 <div class="lang-switch">
  <button type="button" id="enBtn" class="active">English 英语词库</button>
@@ -115,14 +115,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
 </div>
 <div id="translateModal" class="modal hidden" role="dialog" aria-modal="true">
  <div class="modal-card translate-card">
-  <div class="modal-head"><div><div class="detail-label" style="margin-top:0">Google Translate · 参考结果</div><h2 id="translateTitle">查询释义</h2></div><button class="ghost" type="button" id="closeTranslate">✕</button></div>
-  <iframe id="translateFrame" class="translate-frame" title="Google Translate 查询结果" referrerpolicy="no-referrer"></iframe>
-  <div class="translate-note">如果上方无法显示（Google 可能限制网页内嵌），可点「在浏览器打开 Google 翻译」。翻译结果不会自动读取或保存。</div>
-  <div class="actions"><button class="secondary" type="button" id="retryTranslate">↻ 重新查询</button><button class="ghost" type="button" id="openTranslateExternal">在浏览器打开 Google 翻译 ↗</button></div>
-  <label for="translatePaste">把你认可的翻译结果粘贴到这里</label>
-  <textarea id="translatePaste" class="translate-paste" placeholder="手动复制 Google 翻译结果，再粘贴到这里……"></textarea>
+  <div class="modal-head"><div><div class="detail-label" style="margin-top:0">免费自动翻译 · MyMemory</div><h2 id="translateTitle">查询释义</h2></div><button class="ghost" type="button" id="closeTranslate">✕</button></div>
+  <div class="translate-note">自动查询 English / Bahasa Melayu → 中文。翻译结果只作参考，不会自动写入或覆盖你的词库。MyMemory 匿名免费额度目前为每日 5,000 字符；额度或服务异常时，可改用 Google 手动查询。</div>
+  <div class="translation-output">
+   <div class="detail-label" style="margin-top:0">自动翻译结果</div>
+   <div id="translateStatus" class="translate-status" role="status">准备查询……</div>
+   <div id="translateResult" class="translate-result">等待查询</div>
+  </div>
+  <div class="actions"><button class="secondary" type="button" id="retryTranslate">↻ 重新查询</button><button class="ghost" type="button" id="openTranslateExternal">改用 Google 翻译 ↗</button></div>
+  <label for="translatePaste">手动参考（可选）</label>
+  <textarea id="translatePaste" class="translate-paste" placeholder="如果你想采用 Google 翻译或其他解释，也可以粘贴在这里……"></textarea>
   <div class="actions"><button class="primary" type="button" id="adoptTranslation">采用此释义</button></div>
-  <div class="note">「采用此释义」只会把你粘贴的文字放进释义栏；你仍可修改，之后再保存词条。</div>
+  <div class="note">点击「采用此释义」会把参考文字放进释义栏；你可以修改，最后仍由你手动保存。若自动翻译失败，可以使用 Google 翻译并粘贴结果。</div>
  </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -185,20 +189,70 @@ function showEdit(w){
 function closeDetail(){$('detailModal').classList.add('hidden')}
 function closeEdit(){$('editModal').classList.add('hidden')}
 function googleTranslateUrl(word){const source=language==='en'?'en':'ms';return `https://translate.google.com/?sl=${source}&tl=zh-CN&text=${encodeURIComponent(word)}&op=translate`}
+const translationCache={};
+let translationRequest=0;
+async function fetchMyMemoryTranslation(word){
+ const source=language==='en'?'en':'ms';
+ const cacheKey=source+'|'+word.toLocaleLowerCase();
+ if(translationCache[cacheKey])return translationCache[cacheKey];
+ const params=new URLSearchParams({q:word,langpair:source+'|zh-CN',mt:'1'});
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),10000);
+ try{
+  const response=await fetch('https://api.mymemory.translated.net/get?'+params.toString(),{
+   method:'GET',headers:{'Accept':'application/json'},signal:controller.signal
+  });
+  const data=await response.json().catch(()=>null);
+  if(!response.ok)throw new Error('服务暂时无法连接（HTTP '+response.status+'）');
+  if(data&&data.quotaFinished)throw new Error('今日免费查询额度可能已用完，请稍后再试或使用手动查询。');
+  if(!data||Number(data.responseStatus)!==200||!data.responseData||!data.responseData.translatedText){
+   throw new Error((data&&data.responseDetails)||'没有取得有效翻译结果。');
+  }
+  const result=String(data.responseData.translatedText).trim();
+  translationCache[cacheKey]=result;
+  return result;
+ }finally{clearTimeout(timeout)}
+}
+function setTranslationStatus(message,isError=false){
+ const el=$('translateStatus');el.textContent=message;el.classList.toggle('error',!!isError);
+}
+async function runTranslation(){
+ if(!translateWord)return;
+ const requestId=++translationRequest;
+ $('translateResult').textContent='';
+ setTranslationStatus('正在查询免费翻译服务……');
+ $('retryTranslate').disabled=true;
+ try{
+  const result=await fetchMyMemoryTranslation(translateWord);
+  if(requestId!==translationRequest)return;
+  $('translateResult').textContent=result;
+  setTranslationStatus('查询成功 · 仅供参考');
+ }catch(error){
+  if(requestId!==translationRequest)return;
+  $('translateResult').textContent='暂时没有取得翻译结果。';
+  const message=error&&error.name==='AbortError'?'查询超时，请检查网络后重试。':(error&&error.message?error.message:'未知错误');
+  setTranslationStatus(message,true);
+ }finally{
+  if(requestId===translationRequest)$('retryTranslate').disabled=false;
+ }
+}
 function openTranslator(word,target){
  const clean=String(word||'').trim();if(!clean){toast('请先输入要查询的词汇');return}
  if(target==='meaningInput'&&mode==='quick')setMode('detail');
  translateWord=clean;translateTarget=target;$('translateTitle').textContent=clean;$('translatePaste').value='';
- $('translateFrame').src=googleTranslateUrl(clean);$('translateModal').classList.remove('hidden');
+ $('translateResult').textContent='等待查询';$('translateModal').classList.remove('hidden');
+ runTranslation();
 }
-function closeTranslator(){$('translateModal').classList.add('hidden');$('translateFrame').src='about:blank'}
-function refreshTranslator(){if(translateWord)$('translateFrame').src=googleTranslateUrl(translateWord)}
+function closeTranslator(){$('translateModal').classList.add('hidden');translationRequest++}
+function refreshTranslator(){if(translateWord)runTranslation()}
 function adoptTranslation(){
- const value=$('translatePaste').value.trim();if(!value){toast('请先把翻译结果粘贴到文本框');return}
+ const value=$('translatePaste').value.trim()||$('translateResult').textContent.trim();
+ if(!value||value==='等待查询'||value==='暂时没有取得翻译结果。'){toast('目前没有可采用的翻译结果');return}
  if(translateTarget==='meaningInput'){$('meaningInput').value=value;closeTranslator();toast('已放入释义栏，请检查后记录')}
  else if(translateTarget==='editMeaning'){$('editMeaning').value=value;closeTranslator();toast('已放入释义栏，请检查后保存')}
  else if(translateTarget==='existing'){
-  const w=findWord(selectedId);if(!w){toast('找不到当前词条');return}w.meaning=value;save();closeTranslator();showDetail(w);toast('释义已更新')
+  const w=findWord(selectedId);if(!w){toast('找不到当前词条');return}
+  w.meaning=value;save();closeTranslator();showDetail(w);toast('释义已更新')
  }
 }
 $('lookupNew').onclick=()=>openTranslator($('wordInput').value,'meaningInput');
